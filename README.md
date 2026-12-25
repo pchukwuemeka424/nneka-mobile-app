@@ -298,3 +298,42 @@ npm run lint        # Run Expo ESLint checks
 - **Native Modules**: Prefer official Expo modules over third-party native libraries.
 - **Clinical Safety**: Do not invent clinical recommendations; mark educational content for clinical review.
 - **Database Safety**: Do not run destructive operations against remote Supabase projects without explicit authorization.
+
+---
+
+## User Policy, Privacy & Terms of Use
+
+> **Note**: The following outlines Nneka's baseline user policy and terms of use for the platform. Before public production release on the Apple App Store or Google Play Store, have these terms reviewed and finalized by qualified legal counsel for your target jurisdictions (e.g., NDPA/NDPR in Nigeria, UK GDPR/GDPR).
+
+### 1. Medical & Clinical Disclaimer
+- **Not Medical Advice**: Nneka provides educational information, pregnancy and baby tracking, cycle predictions, and wellness reminders for informational purposes only. It is **not** a substitute for professional medical advice, diagnosis, or treatment.
+- **Not Contraception**: Menstrual cycle predictions and fertile-window estimates are statistical estimates based on user-logged data and must **never** be relied upon as contraception or to prevent pregnancy.
+- **Emergency Care**: If you experience a medical emergency, contact local emergency services or go to the nearest hospital immediately. The in-app **SOS** feature relies on internet connectivity, GPS availability, and third-party SMS carriers (Termii / Africa's Talking), and delivery cannot be guaranteed in all conditions.
+
+### 2. Eligibility & User Accounts
+- Users must be at least **18 years old** (or have verified guardian consent where permitted by law) to create an account.
+- You are responsible for maintaining the confidentiality of your login credentials and for the accuracy of the health and contact information you enter.
+- Healthcare providers using the **Provider Portal** must hold valid, active professional credentials in their jurisdiction and comply with applicable clinical and confidentiality standards.
+
+### 3. Privacy & Sensitive Health Data
+- **Data Minimization & Security**: Health logs, pregnancy records, and messages are stored in Supabase with strict Row Level Security (RLS) so only authorized parties can access them. Authentication tokens are stored locally using `expo-secure-store`.
+- **Biometric Protection**: Sensitive logs such as the intimacy log can be locked behind device biometrics (Face ID / Touch ID).
+- **Ask Nneka & AI Processing**: Questions submitted to Ask Nneka are safety-screened and matched against curated content; optional LLM phrasing uses Groq or OpenRouter. Questions are not stored, personal cycle context is only used with your explicit consent, and private sexual-activity logs are never shared with Ask Nneka.
+- **Location Access**: GPS location is requested only when you actively trigger an Emergency SOS alert, solely to share your coordinates with your designated emergency contacts and care team.
+- **Data Rights**: Users may request access to, correction of, or deletion of their account and personal health data in accordance with applicable data protection laws.
+
+### 4. Doctor Consultations, Payments & Refunds
+- **Independent Providers**: Healthcare providers on Nneka are independent practitioners responsible for their own clinical advice and care.
+- **Payments**: Consultation fees are processed through **Flutterwave** or supported bank transfers. Direct mother–doctor chat is unlocked only after payment confirmation.
+- **Cancellations & Refunds**: Booking cancellations and refund requests are handled through the platform's booking lifecycle (`cancel_booking` / `decide_refund`). Approved refunds are returned via the original payment channel where supported.
+- **Provider Payouts**: Provider earnings are disbursed to the verified bank account configured in the Provider Portal via Flutterwave transfers, subject to standard processing times and applicable platform fees.
+
+### 5. Acceptable Use
+Users agree not to:
+- Trigger false or abusive Emergency SOS alerts.
+- Harass, impersonate, or share unlawful or misleading content with patients, caregivers, or healthcare providers.
+- Attempt to bypass authentication, Row Level Security, payment gates, or rate limits.
+
+### 6. Limitation of Liability & Updates
+- To the fullest extent permitted by law, Nneka and its operators are not liable for clinical outcomes, third-party carrier/payment outages, or decisions made based on educational content or cycle estimates.
+- These terms and policies may be updated as features evolve; continued use of the app after updates constitutes acceptance of the revised terms.
