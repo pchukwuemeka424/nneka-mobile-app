@@ -32,7 +32,12 @@ yarn-error.*
 
 # local env files
 .env
-.env*.local
+.env.*
+!.env.example
+
+# Supabase CLI temp/local state
+supabase/.temp/
+supabase/.branches/
 
 # typescript
 *.tsbuildinfo
