@@ -12,7 +12,7 @@ The app serves two distinct roles inside one unified codebase:
 
 ### 1. Onboarding, Authentication & Role-Based Experience
 - **Auth & Security (`(auth)/`, `welcome`, `onboarding`)**: Email/phone registration, login, password recovery, and secure session persistence via `expo-secure-store`.
-- **Guided Onboarding**: Captures the user's current life stage (cycle tracking, pregnant, or postpartum/baby care) to personalize the home dashboard, reminders, and educational content.
+- **Guided Onboarding (`onboarding/`)**: Sets up the pregnancy by calculating the estimated due date from the last menstrual period (LMP), a known due date (EDD), or an ultrasound, which drives week-by-week content and reminders.
 
 ### 2. Pregnancy & Maternal Journey (`(tabs)/pregnancy`, `pregnancy/`, `journey/`, `anc/`, `birth-prep`)
 - **Week-by-Week Pregnancy Guide (`pregnancy/weeks`, `pregnancy/week/[week]`)**: Detailed fetal development milestones, maternal body changes, daily expectations, and warm daily pregnancy messages.
@@ -37,9 +37,10 @@ The app serves two distinct roles inside one unified codebase:
 - **Omugwo Postpartum Support (`omugwo/`)**: Culturally relevant postpartum recovery guidance, maternal rest, nutrition, and emotional well-being.
 - **Caregiver Bridge (`caregiver/`)**: Tools to keep partners, family members, and caregivers informed and coordinated.
 
-### 6. Ask Nneka — AI & Voice Assistant (`cycle/ask`, `voice/`, `ask-nneka`)
-- **Context-Aware Health Assistant**: Answers questions using the user's journey context and a curated maternal/cycle knowledge base, backed by clinical safety guardrails.
+### 6. Ask Nneka — Health Q&A & Voice Assistant (`cycle/ask`, `voice/`, `ask-nneka`)
+- **Safety-First Q&A**: Every question is safety-screened first (region-aware escalation, never a diagnosis), matched against a curated knowledge base, then optionally phrased by an LLM (Groq or OpenRouter) grounded on that curated answer. Personal context is only used with the user's consent; questions are not stored.
 - **Voice Mode (`ask-nneka-voice`)**: Natural neural voice playback so mothers can listen to answers hands-free.
+- **Feeling Insights (`cycle-feeling-insight`)**: Educational self-care tips generated from the daily "How are you feeling?" check-in (via OpenRouter, pending clinical review).
 
 ### 7. Doctor Discovery, Bookings, Payments & Chat (`doctors`, `doctor/[providerId]`, `payment-complete`, `chat/`)
 - **Provider Directory (`doctors`, `doctor/[providerId]`)**: Browse healthcare providers, view profiles and available time slots, and request consultations.
@@ -60,6 +61,117 @@ The app serves two distinct roles inside one unified codebase:
 - **Patients & Messaging (`provider/(tabs)/patients`, `provider/(tabs)/messages`)**: Manage connected patients and respond to consultation messages in real time.
 - **Earnings & Payouts (`provider/earnings`, `provider/bank-account`)**: Track consultation revenue, configure payout bank details, and receive automated Flutterwave payouts.
 - **Profile & Settings (`provider/(tabs)/profile`, `provider/settings`, `provider/notifications`)**: Manage provider credentials, preferences, and alerts.
+
+---
+
+## App Workflows
+
+### User Journey (Mother)
+
+```mermaid
+flowchart TD
+    A[Launch app] --> B[Welcome screen]
+    B --> C{Has account?}
+    C -- No --> D[Register]
+    C -- Yes --> E[Login]
+    D --> F[Onboarding: pregnancy dating<br/>LMP / EDD / ultrasound]
+    E --> G[Home dashboard]
+    F --> G
+    G --> H[Cycle tracking]
+    G --> I[Pregnancy journey]
+    G --> J[Baby care & Omugwo]
+    G --> K[Find a doctor]
+    G --> L[SOS emergency]
+    G --> M[Ask Nneka]
+```
+
+The app always opens on `welcome` (not login). Onboarding sets up the pregnancy by calculating the estimated due date from the last menstrual period (LMP), a known due date (EDD), or an ultrasound. Cycle tracking has its own setup flow (`cycle/setup`).
+
+### Doctor Booking → Payment → Chat
+
+```mermaid
+sequenceDiagram
+    participant M as Mother
+    participant App as Nneka App
+    participant DB as Supabase
+    participant FW as Flutterwave
+    participant D as Doctor
+
+    M->>App: Pick doctor & time slot
+    App->>DB: Create appointment (status: requested)
+    DB-->>D: notify-doctor-booking push
+    D->>DB: Accept or reject
+    DB-->>M: notify-booking-decision push
+    Note over DB: Accepted → awaiting_payment<br/>Rejected → rejected
+    M->>App: Pay (Flutterwave or bank transfer)
+    App->>FW: pay_init / pay_verify
+    FW-->>DB: Payment confirmed (payment_status: paid)
+    Note over DB: Appointment scheduled,<br/>chat unlocked by RLS
+    M->>D: Real-time chat (Supabase Realtime)
+```
+
+1. The mother requests a slot, and the doctor gets a push notification.
+2. The doctor accepts or rejects, and the mother is notified.
+3. If accepted, the appointment waits for payment. Payment runs through the `flutterwave` Edge Function.
+4. Once payment is `paid`, database policies unlock the mother–doctor chat.
+5. Cancellations and refunds also go through `flutterwave` (`cancel_booking`, `decide_refund`).
+
+### Provider Earnings & Payouts
+
+```mermaid
+flowchart LR
+    A[Paid consultations] --> B[Earnings balance]
+    B --> C[Add bank account<br/>resolve_account + save_bank_account]
+    C --> D[Request withdrawal]
+    D --> E[Flutterwave transfer]
+    E --> F[sync_withdrawals updates status]
+```
+
+### Emergency SOS
+
+```mermaid
+flowchart TD
+    A[Mother taps SOS] --> B[Capture GPS location]
+    B --> C[Create SOS event in Supabase]
+    C --> D[sos-alert Edge Function]
+    D --> E[Send SMS to emergency contacts<br/>Termii / Africa's Talking]
+    E --> F{Delivered?}
+    F -- Yes --> G[Status: sent]
+    F -- No --> H[Status: failed, shown honestly in app]
+```
+
+The app never claims an alert was delivered unless the SMS provider confirms it.
+
+### Cycle Predictions & Reminders
+
+```mermaid
+flowchart LR
+    A[Log period / day data] --> B[Predictions computed on device]
+    B --> C[Saved as versioned rows]
+    C --> D[DB triggers re-plan notifications]
+    D --> E[pg_cron]
+    E --> F[cycle-notify sends Expo push]
+```
+
+### Ask Nneka
+
+```mermaid
+flowchart LR
+    A[Question] --> B[Safety screening]
+    B -- Urgent / self-harm --> C[Escalation guidance only]
+    B -- Safe --> D[Match curated knowledge base]
+    D --> E[Optional LLM phrasing<br/>Groq / OpenRouter]
+    E --> F[Answer + disclaimer<br/>optional voice playback]
+```
+
+### Development Workflow
+
+1. Create a branch from `main`.
+2. Make changes: screens in `src/app/`, logic in `src/features/` and `src/lib/`.
+3. For database changes, add a new timestamped SQL file in `supabase/migrations/` (never edit applied migrations).
+4. Run `npm run typecheck`, `npm test`, and `npm run lint`.
+5. Commit, push, and open a pull request.
+6. Deploy Edge Functions with `supabase functions deploy <name>` and set secrets with `supabase secrets set` (never in the app).
 
 ---
 
@@ -112,16 +224,16 @@ The app serves two distinct roles inside one unified codebase:
 
 | Function | Responsibility |
 | --- | --- |
-| `ask-nneka` | AI maternal & cycle health assistant with safety guardrails and knowledge base retrieval |
+| `ask-nneka` | Safety screening → curated knowledge-base match → optional LLM phrasing (Groq / OpenRouter) |
 | `ask-nneka-voice` | Neural text-to-speech synthesis for Ask Nneka voice responses |
-| `cycle-feeling-insight` | Personalized insights for logged cycle moods and feelings |
-| `cycle-notify` | Dispatches scheduled cycle push notifications |
-| `flutterwave` | Consultation payment initialization, verification, webhooks, and provider payouts |
-| `message-bridge` | Bridges messages across mothers, caregivers, and care teams |
+| `cycle-feeling-insight` | Educational self-care tips for the daily feeling check-in (OpenRouter) |
+| `cycle-notify` | Dispatches planned cycle push notifications (triggered by `pg_cron`) |
+| `flutterwave` | Payment init/verify, booking cancellation & refunds, bank lookup, provider withdrawals |
+| `message-bridge` | Low-bandwidth SMS / WhatsApp bridge for opt-in nudges |
 | `notify-booking-decision` | Alerts mothers when a provider accepts or declines a consultation |
 | `notify-doctor-booking` | Alerts doctors when a new consultation booking is submitted |
 | `register-mother` | Handles mother registration and initial profile setup |
-| `sos-alert` | Dispatches emergency SOS alerts with location data |
+| `sos-alert` | Sends emergency SOS SMS with location (Termii or Africa's Talking) and records honest delivery status |
 
 ---
 
