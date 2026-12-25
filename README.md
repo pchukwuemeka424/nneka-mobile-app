@@ -1,40 +1,81 @@
 # Nneka — Maternal & Women's Health Mobile App (v2)
 
-Nneka is a cross-platform Expo / React Native mobile application for maternal and women's health, built with TypeScript and Supabase. It supports mothers across their entire reproductive and parenting journey—from menstrual cycle tracking and pregnancy monitoring to postpartum (*Omugwo*) and baby care—while also providing a dedicated portal for healthcare providers to manage schedules, bookings, patient messaging, and earnings.
+**Nneka** is a comprehensive, culturally grounded Expo / React Native mobile application for maternal and women's health. Built with TypeScript and Supabase, Nneka accompanies women across every stage of their reproductive and early-parenting journey—**menstrual cycle tracking**, **pregnancy monitoring**, **postpartum (*Omugwo*) recovery**, and **baby care**—while connecting them directly to verified healthcare providers, hospitals, caregivers, and emergency support.
+
+The app serves two distinct roles inside one unified codebase:
+1. **Mothers & Women** — personalized tracking, daily health guidance, AI & voice support (*Ask Nneka*), doctor bookings, real-time consultations, and one-tap emergency SOS.
+2. **Healthcare Providers** — a dedicated clinical portal for managing availability, syncing appointments to device calendars, chatting with patients, and receiving consultation payouts.
 
 ---
 
-## Key Features
+## Summary of App Features
 
-### Mother & Patient Experience
-- **Pregnancy & Journey Tracking**: Week-by-week pregnancy guidance, daily expectations, warm pregnancy messages, antenatal care (ANC) packs, birth preparation checklist, kick counter (`journey/kicks`), and contraction timer (`journey/contractions`).
-- **Daily Check-Ins**: Track symptoms, mood, weight, and vitals with proactive health prompts.
-- **Menstrual Cycle Intelligence (`cycle/`)**: Period logging, cycle calendar, symptom/mood/body/test tracking, private Face ID–locked intimacy log, insights, reports, delayed-period guidance, and educational articles.
-- **Baby Care & Postpartum (`baby-care/`, `omugwo/`)**: Month-by-month baby care guides, immunization schedules, pediatric visit tracking, and culturally grounded *Omugwo* postpartum support.
-- **Ask Nneka AI & Voice Assistant (`voice/`, `ask-nneka`)**: Context-aware conversational assistant with safety guardrails, knowledge base retrieval, and voice synthesis.
-- **Doctor Discovery, Bookings & Payments (`doctors`, `doctor/[providerId]`, `payment-complete`)**: Browse healthcare providers, check availability, book consultations, and pay via Flutterwave or bank transfer.
-- **Real-Time Chat & Caregiver Bridge (`chat/`, `caregiver/`)**: Direct messaging with doctors (unlocked after payment) and caregiver/family communication support.
-- **Emergency SOS & Hospital Connection (`sos/`, `hospital`)**: One-tap emergency SOS alert with live location sharing to designated contacts and care teams, plus hospital lookup and connection.
-- **Unified Notifications & Smart Reminders**: Local scheduled reminders (with budget and staggering logic), custom notification sound, in-app notification inbox, and Expo push notifications.
+### 1. Onboarding, Authentication & Role-Based Experience
+- **Auth & Security (`(auth)/`, `welcome`, `onboarding`)**: Email/phone registration, login, password recovery, and secure session persistence via `expo-secure-store`.
+- **Guided Onboarding**: Captures the user's current life stage (cycle tracking, pregnant, or postpartum/baby care) to personalize the home dashboard, reminders, and educational content.
 
-### Healthcare Provider Portal (`provider/`)
-- **Provider Dashboard**: Overview of upcoming consultations, pending booking requests, and quick actions.
-- **Schedule & Availability (`provider/availability`, `provider/(tabs)/schedule`)**: Manage working hours, sync appointments with the device calendar, and accept/decline bookings.
-- **Patient Directory & Messaging (`provider/(tabs)/patients`, `provider/(tabs)/messages`)**: View connected patients and communicate in real time.
-- **Earnings & Payouts (`provider/earnings`, `provider/bank-account`)**: Track consultation revenue, configure bank account details, and manage Flutterwave payouts.
+### 2. Pregnancy & Maternal Journey (`(tabs)/pregnancy`, `pregnancy/`, `journey/`, `anc/`, `birth-prep`)
+- **Week-by-Week Pregnancy Guide (`pregnancy/weeks`, `pregnancy/week/[week]`)**: Detailed fetal development milestones, maternal body changes, daily expectations, and warm daily pregnancy messages.
+- **Antenatal Care (ANC) Packs (`anc/[packId]`)**: Structured antenatal visit checklists and preparation packs aligned to pregnancy stages.
+- **Birth Preparation (`birth-prep`)**: Interactive hospital bag, birth plan, and labor-readiness checklist.
+- **Kick Counter (`journey/kicks`)**: Live fetal movement session tracker to monitor baby's activity patterns.
+- **Contraction Timer (`journey/contractions`)**: Real-time timer measuring contraction duration, frequency, and intervals to help recognize active labor.
+
+### 3. Daily Check-Ins (`check-in`)
+- Quick daily wellness logging for mood, symptoms, weight (`weight_kg`), and warning signs, surfacing timely guidance and feeding context into the care timeline.
+
+### 4. Menstrual Cycle Intelligence (`cycle/`)
+- **Cycle Setup & Calendar (`cycle/setup`, `cycle/calendar`, `cycle/log-period`)**: Period predictions, fertile window estimates, and visual cycle calendar.
+- **Multi-Tab Daily Logger (`cycle/day/[date]`)**: Log **Period flow**, **Symptoms**, **Feelings**, **Sex/Intimacy**, **Tests**, **Body metrics**, and **Notes** for any date.
+- **Biometric-Locked Intimacy Log (`cycle/intimacy`)**: Protected with Face ID / Touch ID via `expo-local-authentication`.
+- **Insights, History & Reports (`cycle/insights`, `cycle/history`, `cycle/reports`, `cycle/body-week`)**: Cycle length trends, symptom patterns, body-week summaries, and exportable/shareable cycle reports.
+- **Guided Support (`cycle/feeling`, `cycle/mood`, `cycle/symptoms`, `cycle/delayed`, `cycle/coach`, `cycle/learn/`)**: AI-assisted feeling insights, delayed-period guidance, cycle coaching, and a curated library of reproductive health articles.
+
+### 5. Baby Care & Postpartum (*Omugwo*) (`baby-care/`, `omugwo/`, `caregiver/`)
+- **Weekly & Monthly Baby Guides (`baby-care/week/[week]`, `baby-care/month/[month]`)**: Age-appropriate developmental guidance from newborn through infancy.
+- **Baby Trackers**: Dedicated screens for **Feeding (`baby-care/feeding`)**, **Growth (`baby-care/growth`)**, **Milestones (`baby-care/milestones`)**, **Immunizations (`baby-care/immunizations`)**, **Pediatric Visits (`baby-care/visits`)**, and **Illness Logging (`baby-care/illness`)**.
+- **Omugwo Postpartum Support (`omugwo/`)**: Culturally relevant postpartum recovery guidance, maternal rest, nutrition, and emotional well-being.
+- **Caregiver Bridge (`caregiver/`)**: Tools to keep partners, family members, and caregivers informed and coordinated.
+
+### 6. Ask Nneka — AI & Voice Assistant (`cycle/ask`, `voice/`, `ask-nneka`)
+- **Context-Aware Health Assistant**: Answers questions using the user's journey context and a curated maternal/cycle knowledge base, backed by clinical safety guardrails.
+- **Voice Mode (`ask-nneka-voice`)**: Natural neural voice playback so mothers can listen to answers hands-free.
+
+### 7. Doctor Discovery, Bookings, Payments & Chat (`doctors`, `doctor/[providerId]`, `payment-complete`, `chat/`)
+- **Provider Directory (`doctors`, `doctor/[providerId]`)**: Browse healthcare providers, view profiles and available time slots, and request consultations.
+- **Payments (`flutterwave`, `BankTransferSheet`)**: Pay consultation fees seamlessly via **Flutterwave** or **bank transfer** with payment confirmation (`payment-complete`).
+- **Real-Time Consultation Chat (`chat/`, `chat/[conversationId]`)**: Direct messaging between mother and doctor powered by Supabase Realtime, automatically unlocked once booking payment is confirmed.
+
+### 8. Emergency SOS & Hospital Connection (`sos/`, `hospital`)
+- **One-Tap Emergency SOS (`sos/`)**: Captures live GPS coordinates via `expo-location` and triggers the `sos-alert` Edge Function to notify designated emergency contacts and care teams.
+- **Hospital Connection (`hospital`)**: View and connect with linked or nearby hospitals for antenatal and emergency care.
+
+### 9. Unified Notifications & Smart Reminders (`notifications`, `provider/notifications`, `cycle/notifications`)
+- **Smart Local Scheduler**: Budgeted, staggered daily care and cycle reminders with a custom notification sound (`assets/sounds/nneka_notification.wav`).
+- **Push Notifications & In-App Inbox**: Real-time alerts for booking requests, booking decisions, chat messages, and cycle reminders, with a unified notification inbox for both mothers and providers.
+
+### 10. Healthcare Provider Portal (`provider/`)
+- **Provider Dashboard (`provider/(tabs)/index`)**: At-a-glance view of today's appointments, pending booking requests, and quick actions.
+- **Schedule & Availability (`provider/(tabs)/schedule`, `provider/availability`)**: Configure working hours, accept or decline bookings, and sync appointments to the device calendar (`expo-calendar`).
+- **Patients & Messaging (`provider/(tabs)/patients`, `provider/(tabs)/messages`)**: Manage connected patients and respond to consultation messages in real time.
+- **Earnings & Payouts (`provider/earnings`, `provider/bank-account`)**: Track consultation revenue, configure payout bank details, and receive automated Flutterwave payouts.
+- **Profile & Settings (`provider/(tabs)/profile`, `provider/settings`, `provider/notifications`)**: Manage provider credentials, preferences, and alerts.
 
 ---
 
 ## Tech Stack
 
-- **Framework**: [Expo SDK 58](https://expo.dev/) + [React Native 0.88](https://reactnative.dev/) + React 19
-- **Navigation**: [Expo Router](https://docs.expo.dev/router/introduction/) (file-based routing in `src/app/`)
-- **Language**: TypeScript (`strict` typechecking via `tsc --noEmit`)
-- **Backend**: [Supabase](https://supabase.com/) (Auth, PostgreSQL, Row Level Security, Realtime, Edge Functions)
-- **State & Data Fetching**: [Zustand](https://zustand-demo.pmnd.rs/) + [TanStack Query](https://tanstack.com/query)
-- **Forms & Validation**: React Hook Form + Zod
-- **Native Capabilities**: `expo-secure-store`, `expo-notifications`, `expo-location`, `expo-local-authentication`, `expo-calendar`, `expo-audio`, `expo-video`, `expo-speech`, `expo-haptics`, `expo-gl` / `three`
-- **Testing**: Jest + `jest-expo`
+| Layer | Technologies |
+| --- | --- |
+| **Mobile Framework** | Expo SDK 58, React Native 0.88, React 19 |
+| **Navigation** | Expo Router (file-based routing in `src/app/`) |
+| **Language** | TypeScript (`tsc --noEmit`) |
+| **Backend & Database** | Supabase (Auth, PostgreSQL, Row Level Security, Realtime, Deno Edge Functions) |
+| **State & Data** | Zustand + TanStack Query |
+| **Forms & Validation** | React Hook Form + Zod |
+| **Payments** | Flutterwave (payments, webhooks, provider payouts) + Bank Transfer |
+| **Native Modules** | `expo-secure-store`, `expo-notifications`, `expo-location`, `expo-local-authentication`, `expo-calendar`, `expo-audio`, `expo-video`, `expo-speech`, `expo-haptics`, `expo-gl` / `three` |
+| **Testing** | Jest + `jest-expo` |
 
 ---
 
@@ -42,64 +83,45 @@ Nneka is a cross-platform Expo / React Native mobile application for maternal an
 
 ```text
 .
-├── app.json                    # Expo app config, permissions, and native plugins
-├── assets/                     # App icons, splash screen, images, and notification sounds
+├── app.json                    # Expo config, permissions, and native plugins
+├── assets/                     # Icons, splash screen, images, and notification audio
+├── docs/                       # Extended architecture, cycle intelligence, and setup guides
 ├── src/
-│   ├── app/                    # Expo Router screens and layouts (routes only)
-│   │   ├── (auth)/             # Authentication screens (sign-in, sign-up, forgot-password)
-│   │   ├── (tabs)/             # Main mother tab navigation (Home, Pregnancy, Care, Profile)
-│   │   ├── anc/                # Antenatal care packs
-│   │   ├── baby-care/          # Baby care dashboard, monthly guides, visits, immunizations
-│   │   ├── caregiver/          # Caregiver bridge screens
-│   │   ├── chat/               # Conversation list and real-time chat room
-│   │   ├── cycle/              # Cycle tracker, calendar, day logs, insights, coach, learn
-│   │   ├── doctor/             # Individual doctor profile & booking flow
-│   │   ├── journey/            # Kick counter and contraction timer
-│   │   ├── omugwo/             # Postpartum care screens
-│   │   ├── onboarding/         # User onboarding flow
-│   │   ├── pregnancy/          # Week-by-week pregnancy views
-│   │   ├── provider/           # Healthcare provider portal (tabs, availability, earnings, bank)
-│   │   └── sos/                # Emergency SOS flow
-│   ├── components/             # Reusable UI primitives and feature-specific components
+│   ├── app/                    # Expo Router routes & layouts (84 screens)
+│   ├── components/             # Reusable UI primitives and feature components
 │   ├── constants/              # Design tokens and theme (`theme.ts`)
 │   ├── content/                # Static educational content, daily expectations, templates
-│   ├── features/               # Feature-based domain modules (API clients, hooks, stores)
-│   │   ├── appointments/       ├── auth/               ├── babyCare/
-│   │   ├── birthPrep/          ├── chat/               ├── checkins/
-│   │   ├── cycle/              ├── doctors/            ├── emergency/
-│   │   ├── hospital/           ├── journey/            ├── messaging/
-│   │   ├── notifications/      ├── omugwo/             ├── payments/
-│   │   ├── payouts/            ├── pregnancy/          └── voice/
-│   ├── lib/                    # Shared utilities (Supabase client/realtime, notifications, cycle/pregnancy math)
-│   ├── stores/                 # Global Zustand stores (e.g., `authStore.ts`)
+│   ├── features/               # Domain modules (API clients, hooks, stores)
+│   │   ├── appointments/  auth/        babyCare/     birthPrep/   chat/
+│   │   ├── checkins/      cycle/       doctors/      emergency/   hospital/
+│   │   ├── journey/       messaging/   notifications/ omugwo/     payments/
+│   │   └── payouts/       pregnancy/   voice/
+│   ├── lib/                    # Supabase client/realtime, notification scheduler, cycle/pregnancy math
+│   ├── stores/                 # Global Zustand stores (`authStore.ts`)
 │   └── types/                  # Generated Supabase database types (`database.ts`)
 └── supabase/
-    ├── config.toml             # Local Supabase CLI configuration
-    ├── functions/              # Deno Edge Functions
-    ├── migrations/             # Incremental SQL schema, RLS, and seed migrations
+    ├── config.toml             # Local Supabase CLI config
+    ├── functions/              # 10 Deno Edge Functions
+    ├── migrations/             # Incremental SQL schema, RLS, Realtime, and seed migrations
     └── tests/                  # SQL RLS verification scripts
 ```
 
 ---
 
-## Supabase Backend & Edge Functions
+## Supabase Edge Functions
 
-All server-side logic and integrations run on Supabase Edge Functions under `supabase/functions/`:
-
-| Function | Purpose |
+| Function | Responsibility |
 | --- | --- |
-| `ask-nneka` | AI maternal health assistant with safety guardrails and knowledge base context |
-| `ask-nneka-voice` | Text-to-speech voice synthesis (`edgeTts`) for Ask Nneka |
-| `cycle-feeling-insight` | Generates personalized insights for logged cycle feelings and symptoms |
-| `cycle-notify` | Dispatches cycle-related push notifications |
-| `flutterwave` | Handles Flutterwave payment initialization, verification, webhooks, and provider payouts |
-| `message-bridge` | Bridges messages between mothers, caregivers, and care teams |
-| `notify-booking-decision` | Notifies mothers when a provider accepts or declines a booking |
-| `notify-doctor-booking` | Notifies doctors of new consultation booking requests |
-| `register-mother` | Handles mother account registration and initial profile setup |
-| `sos-alert` | Processes emergency SOS triggers and alerts designated contacts/care teams |
-
-Database schema changes, Row Level Security (RLS) policies, Realtime publications, and seed data are managed via SQL migrations in `supabase/migrations/`, with RLS verification checks in `supabase/tests/`.
+| `ask-nneka` | AI maternal & cycle health assistant with safety guardrails and knowledge base retrieval |
+| `ask-nneka-voice` | Neural text-to-speech synthesis for Ask Nneka voice responses |
+| `cycle-feeling-insight` | Personalized insights for logged cycle moods and feelings |
+| `cycle-notify` | Dispatches scheduled cycle push notifications |
+| `flutterwave` | Consultation payment initialization, verification, webhooks, and provider payouts |
+| `message-bridge` | Bridges messages across mothers, caregivers, and care teams |
+| `notify-booking-decision` | Alerts mothers when a provider accepts or declines a consultation |
+| `notify-doctor-booking` | Alerts doctors when a new consultation booking is submitted |
+| `register-mother` | Handles mother registration and initial profile setup |
+| `sos-alert` | Dispatches emergency SOS alerts with location data |
 
 ---
 
@@ -108,7 +130,7 @@ Database schema changes, Row Level Security (RLS) policies, Realtime publication
 ### Prerequisites
 - Node.js (LTS) and npm
 - Expo CLI (`npx expo`)
-- iOS Simulator (Xcode on macOS), Android Emulator (Android Studio), or Expo Go / development build on a physical device
+- iOS Simulator (Xcode), Android Emulator (Android Studio), or a physical device with Expo Go / dev build
 - A configured [Supabase](https://supabase.com/) project
 
 ### 1. Install Dependencies
@@ -117,48 +139,50 @@ Database schema changes, Row Level Security (RLS) policies, Realtime publication
 npm install
 ```
 
-When adding new packages, always use `npx expo install <package>` to ensure Expo SDK 58–compatible versions.
+> Always install new Expo/React Native packages with `npx expo install <package>` to keep versions compatible with Expo SDK 58.
 
 ### 2. Configure Environment Variables
 
-Create a `.env` file in the project root with your Supabase credentials:
+Create a `.env` file in the project root:
 
 ```env
 EXPO_PUBLIC_SUPABASE_URL=https://your-project-ref.supabase.co
 EXPO_PUBLIC_SUPABASE_ANON_KEY=your-anon-key-here
 ```
 
-> **Security Note**: Never place Supabase `service_role` keys or payment secret keys in the mobile app or `.env` with `EXPO_PUBLIC_` prefixes. Secrets belong strictly in Supabase Edge Function environment secrets.
+> **Security**: Never place `service_role` keys or payment secret keys in the mobile app or in `EXPO_PUBLIC_*` variables. Store server secrets exclusively in Supabase Edge Function secrets.
 
-### 3. Start the Development Server
+### 3. Run the App
 
 ```bash
-npm start
-# or target a specific platform:
-npm run ios
-npm run android
+npm start       # Start Expo development server
+npm run ios     # Run on iOS Simulator
+npm run android # Run on Android Emulator
+```
+
+### 4. Quality Checks & Tests
+
+```bash
+npm run typecheck   # TypeScript check (tsc --noEmit)
+npm test            # Run Jest unit tests
+npm run test:watch  # Run Jest in watch mode
+npm run lint        # Run Expo ESLint checks
 ```
 
 ---
 
-## Scripts & Quality Checks
+## Additional Documentation
 
-```bash
-npm start          # Start Expo dev server
-npm run ios        # Launch on iOS Simulator
-npm run android    # Launch on Android Emulator
-npm run typecheck  # Run TypeScript compiler check (tsc --noEmit)
-npm test           # Run Jest unit test suite
-npm run test:watch # Run Jest in watch mode
-npm run lint       # Run Expo ESLint checks
-```
+- [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) — System and module architecture
+- [`docs/CYCLE_INTELLIGENCE.md`](docs/CYCLE_INTELLIGENCE.md) — Cycle prediction and intelligence details
+- [`docs/SETUP.md`](docs/SETUP.md) — Detailed environment and Supabase setup instructions
 
 ---
 
 ## Development Guidelines
 
-- **Routing**: Keep only route screens and layouts inside `src/app/`. Place business logic, hooks, API calls, and UI components in `src/features/`, `src/components/`, and `src/lib/`.
+- **Routes vs. Logic**: Keep only Expo Router screens and layouts in `src/app/`. Place domain logic, hooks, API clients, and UI components in `src/features/`, `src/components/`, and `src/lib/`.
 - **Design Tokens**: Use centralized colors, spacing, and typography from `src/constants/theme.ts`.
 - **Native Modules**: Prefer official Expo modules over third-party native libraries.
-- **Clinical Safety**: Do not invent clinical recommendations; educational and health guidance content should be marked for clinical review.
-- **Supabase Safety**: Avoid running destructive operations against remote Supabase projects without explicit authorization.
+- **Clinical Safety**: Do not invent clinical recommendations; mark educational content for clinical review.
+- **Database Safety**: Do not run destructive operations against remote Supabase projects without explicit authorization.
