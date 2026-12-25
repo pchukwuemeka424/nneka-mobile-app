@@ -1,0 +1,15 @@
+appId: com.nneka.app
+name: Notification and privacy settings are reachable and private by default
+tags: [cycle, privacy]
+---
+- runFlow: _login.yaml
+- openLink: nneka://cycle/settings
+- extendedWaitUntil:
+    visible: "Let Ask Nneka use my cycle data"
+    timeout: 15000
+- scrollUntilVisible:
+    element: "Private intimacy log"
+- assertVisible: "Private intimacy log"
+- scrollUntilVisible:
+    element: "Export my cycle data"
+- assertVisible: "Delete all cycle data"

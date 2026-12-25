@@ -1,0 +1,18 @@
+# Shared login subflow. Requires a test account that has completed cycle setup.
+#   maestro test -e NNEKA_PHONE=0803... -e NNEKA_PASSWORD=... .maestro/cycle
+appId: com.nneka.app
+---
+- launchApp
+- runFlow:
+    when:
+      visible: "Log in"
+    commands:
+      - tapOn: "Phone number (0803…)"
+      - inputText: ${NNEKA_PHONE}
+      - tapOn: "Password"
+      - inputText: ${NNEKA_PASSWORD}
+      - hideKeyboard
+      - tapOn: "Log in"
+- extendedWaitUntil:
+    notVisible: "Log in"
+    timeout: 20000

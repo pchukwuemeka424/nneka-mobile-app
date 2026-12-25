@@ -1,0 +1,24 @@
+appId: com.nneka.app
+name: Generate, view and delete a 3-month health report
+tags: [cycle, reports]
+---
+- runFlow: _login.yaml
+- openLink: nneka://cycle/reports
+- extendedWaitUntil:
+    visible: "Last 3 months"
+    timeout: 15000
+- assertVisible:
+    text: ".*intimacy log is never included.*"
+- tapOn: "Last 3 months"
+- extendedWaitUntil:
+    visible: "Report created."
+    timeout: 20000
+- assertVisible: "3-month summary"
+- assertVisible: "Share as text"
+- scrollUntilVisible:
+    element: "Delete report"
+- tapOn: "Delete report"
+- tapOn: "Delete"
+- extendedWaitUntil:
+    visible: "Report deleted."
+    timeout: 15000

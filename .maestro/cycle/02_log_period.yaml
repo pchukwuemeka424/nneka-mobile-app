@@ -1,0 +1,26 @@
+appId: com.nneka.app
+name: Log a period start for today and see it on the calendar
+tags: [cycle]
+---
+- runFlow: _login.yaml
+- openLink: nneka://cycle/log-period
+- extendedWaitUntil:
+    visible: "Log period"
+    timeout: 15000
+# If a period is already in progress the screen offers an end date instead.
+- runFlow:
+    when:
+      visible: "Save end date"
+    commands:
+      - tapOn: "Save end date"
+- runFlow:
+    when:
+      visible: "Save"
+    commands:
+      - tapOn: "Save"
+- extendedWaitUntil:
+    notVisible: "Record actual dates — they replace estimates on your calendar."
+    timeout: 15000
+- openLink: nneka://cycle/calendar
+- assertVisible:
+    text: ".*Recorded.*"

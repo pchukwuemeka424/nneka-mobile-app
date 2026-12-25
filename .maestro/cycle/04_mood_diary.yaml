@@ -1,0 +1,22 @@
+appId: com.nneka.app
+name: Save a mood diary entry
+tags: [cycle, mood]
+---
+- runFlow: _login.yaml
+- openLink: nneka://cycle/mood
+- extendedWaitUntil:
+    visible: "How are you feeling?"
+    timeout: 15000
+- tapOn: "Calm"
+- tapOn: "Tired"
+- tapOn: "Private note (optional)"
+- inputText: "E2E mood entry"
+- hideKeyboard
+- scrollUntilVisible:
+    element: "Save"
+- tapOn: "Save"
+- extendedWaitUntil:
+    visible: "Saved to your mood diary."
+    timeout: 15000
+- scrollUntilVisible:
+    element: "E2E mood entry"

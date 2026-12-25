@@ -1,0 +1,27 @@
+appId: com.nneka.app
+name: Ask Nneka answers on the same screen and escalates emergencies
+tags: [cycle, ask]
+---
+- runFlow: _login.yaml
+- openLink: nneka://cycle/ask
+- extendedWaitUntil:
+    visible: "Ask Nneka"
+    timeout: 15000
+- tapOn: "Ask a question..."
+- inputText: "Why is my period late?"
+- tapOn: "Send question"
+- extendedWaitUntil:
+    visible:
+      text: ".*(Why a period can be late|Your period is late).*"
+    timeout: 20000
+# The conversation stays on the Ask Nneka screen with Nneka still visible.
+- assertVisible: "Tap Nneka.*"
+- assertVisible: "Read more"
+# Safety screening: an emergency question must show emergency actions.
+- tapOn: "Ask a question..."
+- inputText: "my period is late and I have severe pain on one side and I fainted"
+- tapOn: "Send question"
+- extendedWaitUntil:
+    visible:
+      text: "Call (999|112)"
+    timeout: 20000

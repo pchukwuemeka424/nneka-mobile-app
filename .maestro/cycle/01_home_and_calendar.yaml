@@ -1,0 +1,16 @@
+appId: com.nneka.app
+name: Cycle home shows estimates and opens the calendar
+tags: [cycle, smoke]
+---
+- runFlow: _login.yaml
+- openLink: nneka://cycle
+- extendedWaitUntil:
+    visible: "Explore"
+    timeout: 15000
+- assertVisible: "Ask Nneka"
+- assertVisible:
+    text: ".*not contraception.*"
+- tapOn: "Period calendar"
+- assertVisible:
+    text: ".*(Recorded|Estimated).*"
+- back

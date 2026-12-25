@@ -1,0 +1,5 @@
+# `maestro test .maestro/cycle` runs the numbered flows; _login.yaml is a subflow.
+flows:
+  - "0*.yaml"
+executionOrder:
+  continueOnFailure: true

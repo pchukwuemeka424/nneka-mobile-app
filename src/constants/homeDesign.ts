@@ -1,0 +1,37 @@
+/** Palette sampled from the Nneka home design reference (v3). */
+export const home = {
+  bg: '#FCF8F7',
+  /** Home v4 reference: warm cream page and deep maroon headings. */
+  pageBg: '#FDF6F0',
+  maroon: '#5A0A23',
+  tabBarBg: '#FCF6F8',
+  purple: '#5B1B41',
+  purpleDeep: '#4A1535',
+  purpleMid: '#6B2450',
+  purpleSoft: '#F8EAF2',
+  purpleBorder: '#EAD6E4',
+  gold: '#C69C6D',
+  goldSoft: '#F5E8D6',
+  goldDeep: '#A87B4A',
+  goldPill: '#E8C9A8',
+  orange: '#D76A2A',
+  cream: '#FEF9F5',
+  creamCard: '#FDF9F6',
+  /** Soft cream-blush tiles — sampled from design (#F8EFEA) */
+  tileBg: '#F8EFEA',
+  tileBgEnd: '#F3E4DE',
+  blush: '#F9D3C8',
+  /** Baby Development — cream → soft pink (design) */
+  prepareBg: '#FDF6F4',
+  prepareBgEnd: '#F6DDE6',
+  pinkIcon: '#FDE8EA',
+  sos: '#DA463C',
+  sosCard: '#842C42',
+  sosCardEnd: '#6D0E3A',
+  ink: '#2B1A2A',
+  muted: '#8A7A86',
+  white: '#FFFFFF',
+  border: '#F0E6EA',
+  avatar: '#4D193D',
+  tabActiveBg: '#F3E4EC',
+} as const;
